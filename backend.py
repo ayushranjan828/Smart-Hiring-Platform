@@ -4,6 +4,7 @@ from typing import List, Dict, Any
 from dotenv import load_dotenv
 from pypdf import PdfReader
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import JSONResponse, Response
 from pydantic import BaseModel
 import chromadb
 from chromadb import EmbeddingFunction, Documents, Embeddings
@@ -39,6 +40,24 @@ collection = chroma_client.get_or_create_collection(
 )
 
 app = FastAPI(title="TalentAI Smart Hiring Backend")
+
+@app.get("/")
+def root():
+    """Simple health-style landing page for the deployed API."""
+    return {
+        "message": "TalentAI Smart Hiring API is running",
+        "docs": "/docs",
+        "health": "/health"
+    }
+
+@app.get("/health")
+def health_check():
+    """Health check endpoint for deployment platforms."""
+    return {"status": "ok"}
+
+@app.get("/favicon.ico", include_in_schema=False)
+def favicon():
+    return Response(status_code=204)
 
 # --- Helper Functions ---
 def extract_text_from_pdf(pdf_path: str) -> str:
