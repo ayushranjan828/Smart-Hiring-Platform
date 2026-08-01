@@ -1,7 +1,7 @@
 import streamlit as st
 import requests
 
-BACKEND_URL = "http://localhost:8000"
+BACKEND_URL = "https://smart-hiring-platform-6zzi.onrender.com"
 
 st.set_page_config(page_title="TalentAI - Smart Hiring Platform", layout="wide", page_icon="🤖")
 
