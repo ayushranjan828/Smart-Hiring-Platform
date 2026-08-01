@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+streamlit
+mistralai
+chromadb
+pypdf
+python-dotenv
+pydantic
+requests
